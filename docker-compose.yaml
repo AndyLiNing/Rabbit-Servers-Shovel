@@ -1,0 +1,53 @@
+services:
+  rabbitmq1:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq1
+    hostname: rabbitmq1
+    environment:
+      RABBITMQ_DEFAULT_USER: user1
+      RABBITMQ_DEFAULT_PASS: pass1
+      # Instruct RabbitMQ to load definitions.json
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit load_definitions \"/etc/rabbitmq/definitions.json\""
+    ports:
+      - 5673:5672
+      - 15673:15672
+    volumes:
+      - ./rabbitmq1-definition.json:/etc/rabbitmq/definitions.json
+    command: >
+      bash -c "
+        rabbitmq-plugins enable --offline rabbitmq_management && rabbitmq-server
+      "
+    networks:
+      - rabbitnet
+
+  rabbitmq2:
+    image: rabbitmq:3.13-management
+    container_name: rabbitmq2
+    hostname: rabbitmq2
+    depends_on:
+      - rabbitmq1
+    environment:
+      RABBITMQ_DEFAULT_USER: user2
+      RABBITMQ_DEFAULT_PASS: pass2
+      # Instruct RabbitMQ to load definitions.json
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit load_definitions \"/etc/rabbitmq/definitions.json\""
+    ports:
+      - 5674:5672
+      - 15674:15672
+    volumes:
+      - ./rabbitmq2-definition.json:/etc/rabbitmq/definitions.json
+      - ./wait-for-producer.sh:/wait-for-producer.sh
+    command: >
+      bash -c "   
+        apt-get update &&
+        apt-get install -y curl &&
+        chmod +x ./wait-for-producer.sh &&
+        rabbitmq-plugins enable --offline rabbitmq_shovel rabbitmq_shovel_management &&
+        ./wait-for-producer.sh 
+      "
+    networks:
+      - rabbitnet
+
+networks:
+  rabbitnet:
+    driver: bridge

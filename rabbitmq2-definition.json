@@ -1,0 +1,27 @@
+{
+  "rabbit_version": "3.13.0",
+  "vhosts": [
+    { "name": "/" }
+  ],
+  "queues": [
+    {
+      "name": "target-queue",
+      "vhost": "/",
+      "durable": true
+    }
+  ],
+  "parameters": [
+    {
+      "component": "shovel",
+      "vhost": "/",
+      "name": "sh-pull-message",
+      "value": {
+        "src-uri": "amqp://readonly1:readonlypass1@rabbitmq1:5672",
+        "src-queue": "source-queue",
+        "dest-uri": "amqp://user2:pass2@rabbitmq2:5672",
+        "dest-queue": "target-queue",
+        "ack-mode": "on-confirm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "name": "readonly1",
+      "password": "readonlypass1",
+      "tags": "management"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "readonly1",
+      "vhost": "/",
+      "configure": "^$",
+      "write": "^$",
+      "read": ".*"
+    }
+  ],
+  "queues": [
+    {
+      "name": "source-queue",
+      "vhost": "/",
+      "durable": true
+    }
+  ]
+}

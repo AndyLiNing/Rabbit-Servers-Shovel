@@ -1,0 +1,50 @@
+# Ignore Docker-related files
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Docker Compose override files (optional, often local only)
+docker-compose.override.yml
+docker-compose.*.override.yml
+
+# Env files (usually contain secrets)
+.env
+.env.*
+
+# Docker build cache and temp
+**/__pycache__/
+**/.Python
+**/.pytest_cache/
+**/.venv/
+**/env/
+**/venv/
+*.py[cod]
+*.swp
+*.swo
+
+# Ignore volumes (if stored in the repo)
+volumes/
+data/
+tmp/
+db-data/
+logs/
+*.sqlite3
+
+# Ignore RabbitMQ-specific temp or data (if used)
+rabbitmq*/data/
+rabbitmq*/log/
+rabbitmq*/mnesia/
+
+# Node or frontend junk (if applicable)
+node_modules/
+dist/
+build/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.bak
+*.tmp
