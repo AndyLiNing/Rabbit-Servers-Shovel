@@ -1,7 +1,25 @@
 {
   "rabbit_version": "3.13.0",
+  "users": [
+    {
+      "name": "user2",
+      "password": "pass2",
+      "tags": "administrator"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "user2",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
   "vhosts": [
-    { "name": "/" }
+    {
+      "name": "/"
+    }
   ],
   "queues": [
     {
@@ -14,10 +32,10 @@
     {
       "component": "shovel",
       "vhost": "/",
-      "name": "sh-pull-message",
+      "name": "sh-pull-message-to-2",
       "value": {
         "src-uri": "amqp://readonly1:readonlypass1@rabbitmq1:5672",
-        "src-queue": "source-queue",
+        "src-queue": "queue-for-shovel2",
         "dest-uri": "amqp://user2:pass2@rabbitmq2:5672",
         "dest-queue": "target-queue",
         "ack-mode": "on-confirm"
